@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stable Fluids 网页版</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Stable Fluids <span>网页版</span></h1>
+      <p>复现 <a href="https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/ns.pdf" target="_blank" rel="noopener noreferrer">Jos Stam《Stable Fluids》（SIGGRAPH 1999）</a></p>
+    </header>
+    <div class="bench">
+      <section class="field" aria-label="烟雾模拟">
+        <div class="readout"><span>烟雾场 <samp id="grid"></samp></span><span id="status" role="status"></span></div>
+        <div id="lesson" aria-live="polite" hidden>
+          <h2 id="phase"></h2><p id="explanation"></p>
+        </div>
+        <div class="viewport">
+          <canvas id="field" aria-label="拖动鼠标或手指，注入烟雾并改变风向">请使用支持 Canvas 的浏览器。</canvas>
+          <div id="hint"><strong>在这里拖动，搅出烟雾</strong><span>试着画一个圈，看烟怎么走。</span></div>
+        </div>
+        <div class="legend"><span>烟雾浓度</span><span>淡 <i></i> 浓</span></div>
+      </section>
+      <aside aria-label="模拟控制">
+        <section><h2>播放控制</h2>
+          <div class="buttons"><button id="pause" type="button">暂停</button><button id="reset" type="button">重来</button></div>
+          <label class="check"><input id="single" type="checkbox">单步模式</label>
+          <button id="next" type="button" disabled>下一步 <span aria-hidden="true">→</span></button>
+          <p id="source-note" hidden>仍可拖动；新加的烟和力会在下一次「① 加力」时生效。</p>
+        </section>
+        <section><h2>流体参数</h2>
+          <div class="parameter"><label for="viscosity">粘度</label><output for="viscosity"></output><input type="range" id="viscosity" aria-describedby="viscosity-help"><small id="viscosity-help">越大，相邻的风越快趋于一致。</small></div>
+          <div class="parameter"><label for="diffusion">扩散</label><output for="diffusion"></output><input type="range" id="diffusion" aria-describedby="diffusion-help"><small id="diffusion-help">越大，烟雾边缘越快散开。</small></div>
+        </section>
+        <section><h2>画面</h2><label class="check"><input id="arrows" type="checkbox">显示风向箭头</label></section>
+      </aside>
+    </div>
+  </main>
+  <script src="src/solver.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
